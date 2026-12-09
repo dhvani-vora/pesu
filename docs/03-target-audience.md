@@ -121,4 +121,3 @@ Future versions may support:
 
 Pesu aims to make Tamil accessible to anyone who wants to learn it, with particular attention to learners who have been exposed to the language but never developed the ability to speak it.
 
-**Core audience principle: You do not need to know Tamil to start learning Tamil.**
