@@ -1,0 +1,127 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/noto-sans-tamil';
+
+/*
+ * Design tokens: "Chettinad Heritage x Filter Kaapi".
+ *
+ * Every color in the app comes from here. Components never use hex values.
+ * Tokens are named by ROLE (what they are for), not by color, so a theme
+ * change only touches this file. Defining a token in @theme makes Tailwind
+ * generate utilities for it: --color-surface => bg-surface, border-surface...
+ *
+ * Contrast (WCAG AA = 4.5:1 for small text) was checked for every pairing
+ * used in the app. The one deliberate deviation from the brand palette is
+ * noted on --color-secondary-ink below.
+ */
+@theme {
+  --font-sans:
+    ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial,
+    sans-serif;
+  --font-tamil: 'Noto Sans Tamil Variable', 'Nirmala UI', 'Latha', 'Tamil Sangam MN', sans-serif;
+
+  /* Surfaces and lines */
+  --color-page: #faf6f0; /* page background */
+  --color-surface: #f2ece1; /* cards, footer */
+  --color-surface-strong: #eae2d6; /* hovered neutral controls, "Planned" chip */
+  --color-line: #e2d7c5; /* card borders, dividers, pressed neutral controls */
+
+  /* Text */
+  --color-ink: #2b2118; /* primary text */
+  --color-ink-muted: #6e5d4f; /* secondary text */
+
+  /* Primary accent (terracotta): main CTA, Tanglish text, "Practice" step */
+  --color-accent: #b83a2d;
+  --color-accent-hover: #a23125;
+  --color-accent-active: #8c2a1f;
+  --color-on-accent: #faf6f0; /* text/icons placed ON the accent color */
+
+  /* Secondary accent (turmeric): "Learn" step, emphasis underline */
+  --color-secondary: #d99b26;
+  --color-on-secondary: #2b2118;
+  /* Gold used as TEXT. Brand value was #9a6700, which measures 4.41:1 on the
+     "Building now" chip and 4.14:1 on cards (AA needs 4.5:1), so it is
+     slightly darkened here. Visually almost identical. */
+  --color-secondary-ink: #906000;
+
+  /* Success (banana-leaf green): "Use it" step */
+  --color-success: #2e6f40;
+  --color-on-success: #faf6f0;
+
+  /* Module status chips */
+  --color-status-building-bg: #fdf3dc;
+  --color-status-building-text: #906000;
+  --color-status-planned-bg: #eae2d6;
+  --color-status-planned-text: #6e5d4f;
+
+  /* Warm-tinted shadow (pure black shadows look cold on cream) */
+  --shadow-card: 0 1px 2px rgb(43 33 24 / 0.06), 0 12px 24px -16px rgb(43 33 24 / 0.18);
+}
+
+/*
+ * Dark theme: DEFINED BUT NOT ACTIVE. Nothing switches it on yet.
+ * It will apply once <html data-theme="dark"> is set (toggle comes later).
+ * Since utilities read these variables at runtime, overriding them is all
+ * a theme needs.
+ *
+ * Values marked "derived" were not in the brand spec; I chose them so the
+ * theme is complete enough to test. Please review them before shipping.
+ */
+@layer base {
+  :root[data-theme='dark'] {
+    --color-page: #181310;
+    --color-surface: #241d18;
+    --color-surface-strong: #30271f; /* derived */
+    --color-line: #3a3029; /* derived */
+
+    --color-ink: #f5efe6;
+    --color-ink-muted: #a8998a;
+
+    --color-accent: #e05a47;
+    --color-accent-hover: #e86b58; /* derived */
+    --color-accent-active: #ee7f6d; /* derived */
+    /* Light text on the lighter dark-mode accent only reaches 3.4:1, so the
+       foreground flips to the dark page color (5.0:1). */
+    --color-on-accent: #181310;
+
+    --color-secondary: #f2b84b;
+    --color-on-secondary: #181310;
+    --color-secondary-ink: #f2b84b; /* derived */
+
+    --color-success: #4ca666;
+    --color-on-success: #181310;
+
+    /* TODO(dark mode): status chips still use their light values. */
+  }
+}
+
+@layer base {
+  html {
+    background-color: var(--color-page);
+    color: var(--color-ink);
+    scroll-behavior: smooth;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  body {
+    font-family: var(--font-sans);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Anything marked lang="ta" automatically gets the Tamil font. */
+  :lang(ta) {
+    font-family: var(--font-tamil);
+  }
+
+  /* One consistent, clearly visible keyboard focus ring for the whole app. */
+  :focus-visible {
+    outline: 3px solid var(--color-ink);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+}
