@@ -18,4 +18,6 @@ export interface CurriculumModule {
   /** What a learner can DO after the module, phrased as a "can-do" outcome. */
   outcome: string
   status: ModuleStatus
+  /** Ids of the lessons in this module (see data/lessons). Omit if none exist yet. */
+  lessonIds?: string[]
 }

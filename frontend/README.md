@@ -26,16 +26,36 @@ src/
     ui/               Small reusable pieces (Button, TamilText, PhraseCard)
   features/
     dashboard/        Everything for the landing/dashboard screen
-  data/               Static content (the module list, for now)
-  types/              Shared TypeScript types
+    lesson/           The lesson player: intro, letter cards, practice, completion
+  data/
+    modules.ts        The module list shown on the dashboard
+    lessons/          Lesson content as plain data (one file per lesson)
+  lib/
+    hashRoute.ts      Tiny URL-hash router (#/ = dashboard, #/lessons/<id> = a lesson)
+    shuffle.ts        Randomizes question and answer order
+  types/              Shared TypeScript types (curriculum, lesson)
 ```
 
 Rule of thumb: if something is reused across screens, it goes in `components/`.
 If it belongs to one area of the product, it goes in `features/<name>/`.
 
+## Adding a lesson
+
+Lessons are data. The lesson screens never need editing to add content.
+
+1. Create `src/data/lessons/<your-lesson>.ts` exporting a `Lesson` (see `types/lesson.ts` and
+   `meet-the-vowels.ts` as the example). Practice questions can be generated from the letters
+   with `buildRecognitionExercises`.
+2. Add it to the `lessons` array in `src/data/lessons/index.ts`.
+3. List its id in the module's `lessonIds` in `src/data/modules.ts`. The dashboard link appears.
+
+To add letters to an existing lesson, add entries to its `letters` array. Practice questions
+update automatically.
+
 ## Conventions
 
 - **Tamil text** always goes through `<TamilText>`, so it gets `lang="ta"` and the Tamil font.
+  Never put Tamil script inside a sentence string in lesson data: use the dedicated `tamil` fields.
 - **Colors and fonts** are defined once in `src/index.css` under `@theme`, named by role
   (`bg-page`, `bg-surface`, `text-ink`, `text-ink-muted`, `bg-accent`...). Components never use hex values.
 - **Dark theme** tokens exist in `index.css` but are not switched on yet (they apply when

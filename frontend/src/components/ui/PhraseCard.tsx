@@ -20,6 +20,17 @@ interface PhraseCardProps {
  * text color), the Tanglish is the accent color, the English is muted.
  */
 export function PhraseCard({ tamil, transliteration, meaning, label }: PhraseCardProps) {
+  // Tamil words can't wrap, so longer ones need a smaller size to fit inside
+  // the card on narrow phones. clamp(min, preferred, max) shrinks the text
+  // with the screen width, and the sm: sizes apply from 640px up.
+  const length = tamil.length
+  const tamilSize =
+    length > 8
+      ? 'text-[clamp(1.5rem,9vw,1.875rem)] sm:text-5xl'
+      : length > 4
+        ? 'text-[clamp(2.25rem,13vw,3rem)] sm:text-6xl'
+        : 'text-5xl sm:text-6xl'
+
   return (
     <figure className="rounded-3xl border border-line bg-surface p-6 shadow-card sm:p-8">
       {label && (
@@ -27,7 +38,7 @@ export function PhraseCard({ tamil, transliteration, meaning, label }: PhraseCar
           {label}
         </figcaption>
       )}
-      <TamilText as="p" className="mt-3 text-5xl leading-tight font-bold text-ink sm:text-6xl">
+      <TamilText as="p" className={`mt-3 leading-tight font-bold text-ink ${tamilSize}`}>
         {tamil}
       </TamilText>
       <p className="mt-2 text-xl font-semibold text-accent">{transliteration}</p>
