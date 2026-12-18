@@ -20,6 +20,16 @@ It should help you understand what people are saying, form your own sentences, a
 
 Pesu focuses on making Tamil approachable through structured lessons, practical examples, interactive exercises, and guided AI conversations.
 
+## What Makes Pesu Different?
+
+Pesu is built around a simple idea: learning a language should eventually help you use it.
+
+Unlike an approach focused primarily on memorizing vocabulary and completing isolated exercises, Pesu connects Tamil script foundations, spoken language, practical exercises, and guided conversations into a structured learning journey.
+
+Its longer-term direction goes beyond delivering lessons. Pesu aims to understand where learners struggle, identify recurring mistakes, and use that information to provide more relevant explanations and practice.
+
+Combined with an interactive learning world, a companion character, and meaningful progression, Pesu aims to make learning Tamil both useful and enjoyable.
+
 ## Core Features
 
 - **Structured Learning:** Progressive lessons that take learners from basic vocabulary to everyday communication.
