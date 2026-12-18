@@ -20,4 +20,6 @@ export interface CurriculumModule {
   status: ModuleStatus
   /** Ids of the lessons in this module (see data/lessons). Omit if none exist yet. */
   lessonIds?: string[]
+  /** True while the module is still getting more lessons (so it can't be "complete" yet). */
+  moreLessonsComing?: boolean
 }

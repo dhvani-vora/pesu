@@ -15,7 +15,7 @@ export function LessonRoute({ lessonId }: { lessonId: string }) {
           We couldn&rsquo;t find that lesson. It may have moved, or the link may be mistyped.
         </p>
         <div className="mt-8">
-          <Button href={hrefs.dashboard}>Back to dashboard</Button>
+          <Button href={hrefs.learn}>Back to Learn</Button>
         </div>
       </div>
     )

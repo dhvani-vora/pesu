@@ -1,7 +1,10 @@
 import { useEffect, useRef, useState } from 'react'
 import { Button } from '../../components/ui/Button'
+import { CloseIcon } from '../../components/ui/icons'
 import { hrefs } from '../../lib/hashRoute'
 import type { Lesson, PracticeResult } from '../../types/lesson'
+import type { ChangeSummary } from '../learner/progress'
+import { useLearner } from '../learner/useLearner'
 import { CompleteSection } from './CompleteSection'
 import { IntroSection } from './IntroSection'
 import { LessonProgress } from './LessonProgress'
@@ -10,14 +13,19 @@ import { PracticeSection } from './PracticeSection'
 import type { LessonStep } from './steps'
 
 /**
- * One lesson, start to finish. All the state lives here and is deliberately
- * small: which section is showing, the latest practice result, and a counter
- * used to restart practice from scratch.
+ * One lesson, start to finish. The lesson's own state is deliberately small:
+ * which section is showing, the latest practice result, and a counter used to
+ * restart practice from scratch. XP, levels and streaks live in the learner
+ * store (features/learner), which this page reports to.
  */
 export function LessonPage({ lesson }: { lesson: Lesson }) {
+  const { completeLesson, snapshot } = useLearner()
   const [step, setStep] = useState<LessonStep>('intro')
   const [result, setResult] = useState<PracticeResult | null>(null)
+  const [summary, setSummary] = useState<ChangeSummary | null>(null)
   const [practiceRun, setPracticeRun] = useState(0)
+  // The learner's state before this round, so the celebration can say what changed.
+  const [baseline, setBaseline] = useState(() => snapshot())
 
   // When the section changes, start at the top and move keyboard/screen-reader
   // focus to the new section (skipped on first load).
@@ -31,33 +39,36 @@ export function LessonPage({ lesson }: { lesson: Lesson }) {
   }, [step])
 
   function finishPractice(practiceResult: PracticeResult) {
+    setSummary(completeLesson(lesson.id, practiceResult.firstTryCorrect, practiceResult.total, baseline))
     setResult(practiceResult)
     setStep('complete')
   }
 
   function practiceAgain() {
     setResult(null)
+    setSummary(null)
+    setBaseline(snapshot())
     setPracticeRun((run) => run + 1) // new key => PracticeSection restarts fresh
     setStep('practice')
   }
 
   return (
-    <div className="mx-auto max-w-5xl px-4 py-8 sm:px-6 sm:py-12">
+    <div className="mx-auto max-w-4xl px-4 py-6 sm:px-6 sm:py-10">
       <a
-        href={hrefs.dashboard}
-        className="-ml-3 inline-flex min-h-11 items-center gap-2 rounded-lg px-3 font-semibold hover:bg-surface"
+        href={hrefs.learn}
+        className="-ml-3 inline-flex min-h-11 items-center gap-2 rounded-2xl px-3 font-extrabold hover:bg-surface"
       >
-        <span aria-hidden="true">&larr;</span> Back to dashboard
+        <CloseIcon className="h-5 w-5" /> Exit lesson
       </a>
 
-      <header className="mt-4">
-        <p className="text-sm font-semibold tracking-wide text-secondary-ink uppercase">
+      <header className="mt-3">
+        <p className="text-sm font-extrabold tracking-wide text-mint-ink uppercase">
           Module {lesson.moduleNumber} &middot; Lesson {lesson.number}
         </p>
-        <h1 className="mt-2 text-3xl font-bold tracking-tight sm:text-4xl">{lesson.title}</h1>
+        <h1 className="mt-1 text-3xl font-black tracking-tight sm:text-4xl">{lesson.title}</h1>
       </header>
 
-      <div className="mt-8">
+      <div className="mt-6">
         <LessonProgress current={step} onSelect={setStep} />
       </div>
 
@@ -67,14 +78,16 @@ export function LessonPage({ lesson }: { lesson: Lesson }) {
         {step === 'practice' && (
           <PracticeSection
             key={practiceRun}
+            lessonId={lesson.id}
             exercises={lesson.exercises}
             onComplete={finishPractice}
           />
         )}
-        {step === 'complete' && result && (
+        {step === 'complete' && result && summary && (
           <CompleteSection
             letters={lesson.letters}
             result={result}
+            summary={summary}
             onPracticeAgain={practiceAgain}
             onReview={() => setStep('letters')}
           />

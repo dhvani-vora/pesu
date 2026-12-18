@@ -32,7 +32,7 @@ export function PhraseCard({ tamil, transliteration, meaning, label }: PhraseCar
         : 'text-5xl sm:text-6xl'
 
   return (
-    <figure className="rounded-3xl border border-line bg-surface p-6 shadow-card sm:p-8">
+    <figure className="rounded-3xl border-2 border-line bg-surface p-6 shadow-[0_4px_0_0_var(--color-line)] sm:p-8">
       {label && (
         <figcaption className="text-sm font-semibold tracking-wide text-secondary-ink uppercase">
           {label}

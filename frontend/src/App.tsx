@@ -1,21 +1,33 @@
 import { useEffect, useRef } from 'react'
-import { SiteFooter } from './components/layout/SiteFooter'
-import { SiteHeader } from './components/layout/SiteHeader'
-import { Dashboard } from './features/dashboard/Dashboard'
+import { AppShell } from './components/layout/AppShell'
+import { CompanionScreen } from './features/companion/CompanionScreen'
+import { HomeScreen } from './features/home/HomeScreen'
+import { LearnScreen } from './features/learn/LearnScreen'
+import { LearnerProvider } from './features/learner/LearnerProvider'
 import { LessonRoute } from './features/lesson/LessonRoute'
+import { ProfileScreen } from './features/profile/ProfileScreen'
+import { RewardsScreen } from './features/rewards/RewardsScreen'
 import { useRoute } from './lib/hashRoute'
 
 /**
- * App shell: skip link, header, main content, footer.
- * The URL hash decides which screen goes inside <main> (see lib/hashRoute.ts).
+ * The app: learner progress (saved in the browser) wrapped around the screens.
+ * The URL hash decides which screen shows (see lib/hashRoute.ts).
  */
 export default function App() {
+  return (
+    <LearnerProvider>
+      <Screens />
+    </LearnerProvider>
+  )
+}
+
+function Screens() {
   const route = useRoute()
   const mainRef = useRef<HTMLElement>(null)
 
   // When the screen changes, start at the top and move focus into <main>,
   // so keyboard and screen-reader users aren't left on a link that vanished.
-  const screenKey = route.name === 'lesson' ? `lesson:${route.lessonId}` : 'dashboard'
+  const screenKey = route.name === 'lesson' ? `lesson:${route.lessonId}` : route.name
   const previousScreenKey = useRef(screenKey)
   useEffect(() => {
     if (previousScreenKey.current === screenKey) return
@@ -25,8 +37,8 @@ export default function App() {
   }, [screenKey])
 
   return (
-    <div className="flex min-h-screen flex-col">
-      {/* Lets keyboard and screen-reader users jump past the header. Focuses
+    <>
+      {/* Lets keyboard and screen-reader users jump past the navigation. Focuses
           <main> directly instead of changing the URL hash, which would
           interfere with routing. */}
       <a
@@ -35,15 +47,25 @@ export default function App() {
           event.preventDefault()
           mainRef.current?.focus()
         }}
-        className="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-10 focus:rounded-lg focus:bg-ink focus:px-4 focus:py-2 focus:text-page"
+        className="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 focus:rounded-lg focus:bg-ink focus:px-4 focus:py-2 focus:text-page"
       >
         Skip to main content
       </a>
-      <SiteHeader onDashboard={route.name === 'dashboard'} />
-      <main ref={mainRef} id="main" tabIndex={-1} className="flex-1 outline-none">
-        {route.name === 'dashboard' ? <Dashboard /> : <LessonRoute lessonId={route.lessonId} />}
-      </main>
-      <SiteFooter />
-    </div>
+
+      {route.name === 'lesson' ? (
+        // Lessons open in a focused view with no navigation bars.
+        <main ref={mainRef} id="main" tabIndex={-1} className="min-h-screen outline-none">
+          <LessonRoute lessonId={route.lessonId} />
+        </main>
+      ) : (
+        <AppShell active={route.name} mainRef={mainRef}>
+          {route.name === 'home' && <HomeScreen />}
+          {route.name === 'learn' && <LearnScreen />}
+          {route.name === 'companion' && <CompanionScreen />}
+          {route.name === 'rewards' && <RewardsScreen />}
+          {route.name === 'profile' && <ProfileScreen />}
+        </AppShell>
+      )}
+    </>
   )
 }

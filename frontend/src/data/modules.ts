@@ -15,6 +15,7 @@ export const modules: CurriculumModule[] = [
     outcome: 'Recognize your first Tamil letters and the sounds they make.',
     status: 'in-development',
     lessonIds: ['meet-the-vowels'],
+    moreLessonsComing: true,
   },
   {
     id: 'greetings-introductions',

@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { shuffle } from '../../lib/shuffle'
 import type { Exercise, PracticeResult } from '../../types/lesson'
+import { useLearner } from '../learner/useLearner'
 import { MultipleChoiceQuestion } from './MultipleChoiceQuestion'
 
 /** Shuffles question order and answer order so positions can't be memorized. */
@@ -12,15 +13,18 @@ function prepareSession(exercises: Exercise[]): Exercise[] {
 }
 
 interface PracticeSectionProps {
+  lessonId: string
   exercises: Exercise[]
   onComplete: (result: PracticeResult) => void
 }
 
 /**
  * Section 3: runs through the exercises one at a time and tracks the score.
+ * Correct answers also earn XP (once per question, so replays can't farm it).
  * To run a fresh attempt, the parent remounts this component (via `key`).
  */
-export function PracticeSection({ exercises, onComplete }: PracticeSectionProps) {
+export function PracticeSection({ lessonId, exercises, onComplete }: PracticeSectionProps) {
+  const { recordCorrectAnswer } = useLearner()
   const [session] = useState(() => prepareSession(exercises))
   const [index, setIndex] = useState(0)
   const [score, setScore] = useState(0)
@@ -44,7 +48,7 @@ export function PracticeSection({ exercises, onComplete }: PracticeSectionProps)
   return (
     <section aria-labelledby="practice-heading" className="space-y-6">
       <div>
-        <h2 id="practice-heading" className="text-2xl font-bold tracking-tight sm:text-3xl">
+        <h2 id="practice-heading" className="text-2xl font-black tracking-tight sm:text-3xl">
           Practice
         </h2>
         <p className="mt-3 max-w-2xl text-lg text-ink-muted">
@@ -52,10 +56,20 @@ export function PracticeSection({ exercises, onComplete }: PracticeSectionProps)
         </p>
       </div>
 
-      <div className="flex items-center justify-between text-sm font-semibold">
+      <div className="flex items-center justify-between gap-4 text-sm font-extrabold">
         <p>
           Question {index + 1} of {session.length}
         </p>
+        <span aria-hidden="true" className="flex flex-1 justify-center gap-1.5">
+          {session.map((q, i) => (
+            <span
+              key={q.id}
+              className={`h-2.5 w-8 rounded-full ${
+                i < index ? 'bg-mint' : i === index ? 'bg-ink' : 'bg-line'
+              }`}
+            />
+          ))}
+        </span>
         <p>
           Score: {score} / {session.length}
         </p>
@@ -66,6 +80,9 @@ export function PracticeSection({ exercises, onComplete }: PracticeSectionProps)
           key={exercise.id}
           exercise={exercise}
           isLast={isLast}
+          onSolved={(firstTry) =>
+            recordCorrectAnswer(lessonId, exercise.id, firstTry).xpGained
+          }
           onNext={handleNext}
         />
       )}

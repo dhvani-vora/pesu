@@ -1,6 +1,8 @@
+import { Panel } from '../../components/ui/Panel'
 import { PhraseCard } from '../../components/ui/PhraseCard'
 import { TamilText } from '../../components/ui/TamilText'
 import type { LetterCard, VowelLength } from '../../types/lesson'
+import { LessonCoach } from './LessonCoach'
 
 const lengthLabel: Record<VowelLength, string> = {
   short: 'Short vowel',
@@ -14,8 +16,12 @@ const beats: Record<VowelLength, number> = { short: 1, long: 2 }
 export function LettersSection({ letters }: { letters: LetterCard[] }) {
   return (
     <section aria-labelledby="letters-heading" className="space-y-10">
+      <LessonCoach expression="curious">
+        Say each sound out loud. It really helps it stick!
+      </LessonCoach>
+
       <div>
-        <h2 id="letters-heading" className="text-2xl font-bold tracking-tight sm:text-3xl">
+        <h2 id="letters-heading" className="text-2xl font-black tracking-tight sm:text-3xl">
           Your first {letters.length} vowels
         </h2>
         <p className="mt-3 max-w-2xl text-lg text-ink-muted">
@@ -37,8 +43,8 @@ export function LettersSection({ letters }: { letters: LetterCard[] }) {
         ))}
       </ul>
 
-      <div className="rounded-2xl border border-line bg-surface p-6 shadow-card sm:p-8">
-        <h3 className="text-xl font-bold">Short vs. long</h3>
+      <Panel tone="periwinkle" className="p-6 sm:p-8">
+        <h3 className="text-xl font-black">Short vs. long</h3>
         <p className="mt-2 max-w-2xl text-ink-muted">
           Tamil cares about how long you hold a vowel. A short vowel lasts 1 beat. A long vowel
           lasts 2 beats.
@@ -53,7 +59,7 @@ export function LettersSection({ letters }: { letters: LetterCard[] }) {
                   {letter.transliteration}
                 </span>
                 {/* The bar is a visual aid only; the text beside it says the same thing. */}
-                <div aria-hidden="true" className="h-3 flex-1 rounded-full bg-surface-strong">
+                <div aria-hidden="true" className="h-3 flex-1 rounded-full bg-page">
                   <div
                     className={`h-full rounded-full ${
                       letter.length === 'long' ? 'w-full bg-accent' : 'w-1/2 bg-secondary'
@@ -67,7 +73,7 @@ export function LettersSection({ letters }: { letters: LetterCard[] }) {
             )
           })}
         </ul>
-      </div>
+      </Panel>
     </section>
   )
 }
