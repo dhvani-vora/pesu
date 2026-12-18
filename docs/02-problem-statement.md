@@ -1,119 +1,43 @@
-# Pesu – Problem Statement
+# Problem Statement
 
-## 1. Background
+## The Problem
 
-Tamil is one of the world's oldest living languages, spoken by millions of people across India and Tamil-speaking communities worldwide.
+Learning a language is not just about recognizing words or memorizing grammar. It is about being able to understand what people say, form your own sentences, and participate in everyday conversations.
 
-Despite the availability of online learning resources, beginners can find it challenging to identify a structured, engaging, and practical way to learn Tamil.
+For many people who grew up around Tamil, the language has always been part of their surroundings. They may have heard family members speak it, recognize familiar expressions, or understand parts of conversations without being able to respond confidently themselves.
 
-This is particularly relevant for people who grew up in Tamil-speaking families or environments but never developed the ability to communicate confidently in the language.
+Despite this familiarity, learning to speak Tamil can be difficult when they have never had a structured starting point.
 
-## 2. Problem Identification
+The challenge is not limited to heritage learners. People approaching Tamil for the first time also face difficulties finding beginner-friendly learning experiences that introduce the language gradually, explain its unique script, and connect what they learn to practical conversations.
 
-The primary problem Pesu aims to address is the gap between learning Tamil vocabulary and grammar and being able to use the language in everyday conversations.
+Tamil has its own writing system, pronunciation patterns, grammatical structures, and differences between formal and everyday spoken usage. Learning these aspects in isolation does not necessarily prepare someone to use the language in real situations.
 
-Beginners may encounter several difficulties:
+Many traditional learning approaches emphasize vocabulary, grammar, and memorization. While these are important, learners also need opportunities to practice constructing sentences, recognize and understand their mistakes, and gradually develop confidence using the language.
 
-### 2.1 Fragmented Learning Resources
+There is therefore a need for a Tamil-learning experience that connects foundational language instruction with practical communication, guided practice, and an engaging learning journey.
 
-Learning materials are spread across websites, videos, applications, and other platforms. Learners may struggle to follow a consistent learning path or understand what to study next.
+## The Proposed Solution
 
-### 2.2 Limited Conversational Practice
+Pesu is an interactive, AI-assisted Tamil-learning platform designed to help absolute beginners progress from recognizing the language to using it in everyday conversations.
 
-Memorizing words and completing exercises does not necessarily prepare learners to construct their own sentences or respond naturally during conversations.
+It combines structured lessons, Tamil script foundations, English transliteration, practical exercises, and guided conversational practice.
 
-### 2.3 Differences Between Spoken and Written Tamil
+Rather than treating language learning as a sequence of disconnected vocabulary exercises, Pesu aims to connect each lesson to situations in which learners might actually use Tamil.
 
-Tamil has distinct spoken and written forms. Beginners may encounter formal Tamil in learning materials but hear different expressions and sentence structures in everyday conversations.
+The platform also aims to make learning more engaging through a companion character, interactive challenges, learning milestones, and a visual progression system.
 
-Understanding when and how to use each form can be challenging.
+Over time, Pesu will explore personalized learning support that can identify recurring learner mistakes, provide useful explanations, and recommend practice based on individual progress.
 
-### 2.4 Difficulty Learning Tamil Script
+## Core Problem Pesu Addresses
 
-Learners who are unfamiliar with Tamil script may find it difficult to begin reading and writing immediately.
+**How can we help people with little or no prior knowledge of Tamil develop practical communication skills through a structured, engaging, and personalized learning experience?**
 
-At the same time, relying entirely on English transliteration may limit their ability to develop script familiarity.
+## Intended Outcome
 
-### 2.5 Lack of Contextual Understanding
+Pesu aims to help learners move through three stages:
 
-Learning isolated vocabulary and translated sentences does not always explain how expressions are used in real situations.
+1. **Recognize:** Become familiar with Tamil sounds, script, words, and everyday expressions.
+2. **Construct:** Build sentences and understand how words work together in conversation.
+3. **Communicate:** Apply what they have learned in practical, everyday interactions.
 
-Learners need to understand the meaning, context, pronunciation, and appropriate usage of phrases.
-
-### 2.6 Limited Personalized Feedback
-
-Beginners may struggle to identify why their sentences are incorrect, how to improve them, and which concepts require additional practice.
-
-Generic exercises may not address each learner's individual difficulties.
-
-## 3. Existing Solution Gap
-
-Several applications and online resources already provide Tamil vocabulary lessons, pronunciation exercises, structured courses, and conversational practice.
-
-However, there is an opportunity to investigate how effectively these capabilities work together in a single beginner-friendly learning journey.
-
-Pesu will specifically investigate the following areas:
-
-- Integration of structured lessons with open-ended AI conversations.
-- Teaching spoken Tamil while introducing Tamil script progressively.
-- Contextual explanations of everyday expressions.
-- Personalized correction and feedback based on learner proficiency.
-- Consistent progression from vocabulary recognition to independent sentence construction.
-- Engaging exercises that encourage active language production rather than passive memorization.
-
-These are proposed areas of differentiation, not assumptions that existing applications lack every feature listed.
-
-## 4. Proposed Solution
-
-Pesu proposes an interactive, AI-assisted Tamil learning application that combines structured language lessons with personalized conversational practice.
-
-The application will introduce Tamil through everyday vocabulary, commonly used expressions, sentence construction, and practical scenarios.
-
-Learners will be able to:
-
-1. Follow structured lessons organized by difficulty and topic.
-2. Listen to Tamil words and phrases with pronunciation support.
-3. View English meanings, transliteration, and Tamil script.
-4. Practice vocabulary, grammar, and sentence construction through interactive exercises.
-5. Participate in AI-assisted conversations suited to their learning level.
-6. Receive contextual corrections and explanations.
-7. Review previously learned concepts and track their progress.
-
-The learning experience will prioritize spoken Tamil while gradually developing reading and writing familiarity.
-
-## 5. Intended Impact
-
-Pesu aims to reduce the gap between recognizing Tamil words and independently using Tamil in everyday communication.
-
-The intended outcome is to help beginners:
-
-- Understand commonly used conversational Tamil.
-- Construct grammatically appropriate sentences.
-- Recognize the differences between spoken and written Tamil.
-- Develop familiarity with Tamil script.
-- Participate in basic everyday conversations.
-- Become increasingly independent and confident language learners.
-
-## 6. Core Problem Statement
-
-**How might we develop an engaging, beginner-friendly Tamil learning platform that combines structured lessons, practical spoken-language learning, progressive Tamil script instruction, and AI-powered conversational feedback to help learners move from basic language recognition to meaningful everyday communication?**
-
-## 7. Project Scope
-
-The initial development will focus on beginner Tamil learners and the foundational skills required for everyday communication.
-
-Advanced language proficiency, extensive dialect coverage, and specialized learning paths will be considered for future iterations.
-
-The initial product will prioritize building a reliable learning experience before expanding into more advanced AI capabilities.
-
----
-
-**Project:** Pesu
-
-**Category:** AI-assisted Language Learning
-
-**Primary Learning Focus:** Spoken Tamil
-
-**Supporting Learning Focus:** Tamil Script, Vocabulary, Grammar, and Reading
-
-**Core Approach:** Structured Lessons + Interactive Exercises + AI Conversations
+The ultimate goal is not simply to help someone complete Tamil lessons. It is to help them become more comfortable using Tamil.
